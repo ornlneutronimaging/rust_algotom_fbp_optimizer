@@ -10,6 +10,10 @@ eframe = "0.35"
 egui = "0.35"
 hdf5-metno = "0.10"
 image = { version = "0.25", default-features = false, features = ["png"] }
-rfd = "0.17"
+# gtk3 backend (not the default xdg-portal one), matching rust_ct_reconstruction:
+# the portal ignores set_directory, and mixing xdg-portal in here with the
+# gtk3-only rfd that ct_reconstruction (a path dependency) pulls in fails to
+# build, since Cargo unifies rfd's features across the whole binary.
+rfd = { version = "0.17", default-features = false, features = ["gtk3"] }
 serde_json = "1.0"
 sha2 = "0.10"
